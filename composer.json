@@ -60,7 +60,7 @@
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd\" \"cd web && yarn dev\" \"php artisan serve\" --names='vite,server'"
+            "npx concurrently -c \\\"#93c5fd,#c4b5fd\\\" \\\"cd web && yarn dev\\\" \\\"php artisan serve --host=127.0.0.1 --port=8030\\\" --names='vite,server'"
         ],
         "test": [
             "@php artisan config:clear --ansi",
