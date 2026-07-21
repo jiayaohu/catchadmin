@@ -27,9 +27,18 @@ class LocalUpload extends Upload
      */
     protected function addUrl(array $path): mixed
     {
-        $path['path'] = Str::of(
-            Storage::disk($this->getDisk())->path($path['path'])
-        )->remove(base_path('storage'))->replace('\\', '/')->ltrim('/');
+        // $path['path'] 已经是相对路径，如：2026-02-05/attachments/xxx.png
+        // 需要转换为 /uploads/2026-02-05/attachments/xxx.png
+        $relativePath = '/uploads/' . $path['path'];
+        
+        // 生成完整URL
+        $fullUrl = url($relativePath);
+        
+        // 将 path 设置为完整 URL，这样前端可以直接使用 path 字段显示图片
+        // 注意：保存到数据库时会通过模型的 set 方法（remove_app_url）自动转换为相对路径
+        $path['path'] = $fullUrl;
+        // 同时保留 url 字段，保持兼容性
+        $path['url'] = $fullUrl;
 
         return $path;
     }

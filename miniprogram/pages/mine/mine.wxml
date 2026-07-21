@@ -1,0 +1,102 @@
+<!--pages/mine/mine.wxml-->
+<view class="page">
+  <view class="header" bindtap="onUserTap">
+    <image class="avatar" mode="aspectFill" src="{{user.avatar || '/assets/tab/mine.png'}}" />
+    <view class="user-meta">
+      <text class="name">{{user.nickname || '点击登录'}}</text>
+      <text class="sub" wx:if="{{!isLogin}}">微信授权后开始订货</text>
+      <text class="sub" wx:elif="{{whitelistText}}">{{whitelistText}}</text>
+    </view>
+  </view>
+
+  <!-- 公司信息 -->
+  <view class="card company-card">
+    <view class="card-hd">
+      <text class="title">公司信息</text>
+    </view>
+    <view class="company-body">
+      <view class="company-row" wx:if="{{companyName}}">
+        <text class="k">名称</text>
+        <text class="v">{{companyName}}</text>
+      </view>
+      <view class="company-row">
+        <text class="k">地址</text>
+        <text class="v">{{address || '暂未配置'}}</text>
+      </view>
+      <view class="company-row" wx:if="{{phone}}">
+        <text class="k">电话</text>
+        <text class="v link" bindtap="onCallPhone">{{phone}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-hd">
+      <text class="title">我买的</text>
+      <view class="more" bindtap="goOrders" data-status="">
+        全部
+        <text class="arrow">›</text>
+      </view>
+    </view>
+    <view class="order-grid">
+      <view class="order-item" bindtap="goOrders" data-status="1">
+        <view class="icon wallet">¥</view>
+        <text>待付款</text>
+      </view>
+      <view class="order-item" bindtap="goOrders" data-status="2">
+        <view class="icon box">▣</view>
+        <text>已付款</text>
+      </view>
+      <view class="order-item" bindtap="goOrders" data-status="3">
+        <view class="icon truck">➤</view>
+        <text>已发货</text>
+      </view>
+      <view class="order-item" bindtap="goOrders" data-status="5">
+        <view class="icon refund">↺</view>
+        <text>退款</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu card">
+    <view class="menu-item" bindtap="onTodo" data-title="我的卡券">
+      <view class="left">
+        <text class="mi ticket">🎫</text>
+        <text>我的卡券</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onTodo" data-title="我的收藏">
+      <view class="left">
+        <text class="mi heart">♥</text>
+        <text>我的收藏</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onContact">
+      <view class="left">
+        <text class="mi service">🎧</text>
+        <text>联系客服</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="logout" wx:if="{{isLogin}}" bindtap="onLogout">退出登录</view>
+
+  <view class="mask" wx:if="{{showContact}}" bindtap="closeContact"></view>
+  <view class="sheet {{showContact ? 'show' : ''}}">
+    <view class="sheet-inner">
+      <text class="label">手机号</text>
+      <view class="phone-row">
+        <text class="phone">{{phone || '暂未配置'}}</text>
+        <view class="actions" wx:if="{{phone}}">
+          <text class="act" bindtap="onCopyPhone">复制</text>
+          <text class="divider">|</text>
+          <text class="act" bindtap="onCallPhone">打电话</text>
+        </view>
+      </view>
+    </view>
+    <view class="cancel" bindtap="closeContact">取消</view>
+  </view>
+</view>

@@ -1,0 +1,41 @@
+<!--pages/product/detail.wxml-->
+<view class="page" wx:if="{{product}}">
+  <image class="cover" mode="aspectFill" src="{{product.cover || '/assets/tab/home.png'}}" />
+
+  <view class="block">
+    <view class="price">¥{{product.wholesale_price}}</view>
+    <view class="name">{{product.name}}</view>
+    <view class="meta">总库存 {{product.stock_qty}} {{product.unit || ''}}</view>
+  </view>
+
+  <view class="block">
+    <view class="label">选择规格</view>
+    <view class="sku-list" wx:if="{{skus.length}}">
+      <view
+        wx:for="{{skus}}"
+        wx:key="id"
+        class="sku-item {{selectedSkuId === item.id ? 'on' : ''}} {{item.stock_qty <= 0 ? 'disabled' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onSelectSku"
+      >
+        <text>{{item.spec || '默认'}}</text>
+        <text class="sku-stock">库存{{item.stock_qty}}</text>
+      </view>
+    </view>
+    <view class="empty-tip" wx:else>暂无可用规格</view>
+  </view>
+
+  <view class="block qty-block">
+    <view class="label">数量</view>
+    <view class="stepper">
+      <view class="btn" bindtap="onMinus">－</view>
+      <text class="num">{{qty}}</text>
+      <view class="btn" bindtap="onPlus">＋</view>
+    </view>
+  </view>
+
+  <view class="footer safe-bottom">
+    <view class="cart-entry" bindtap="goCart">购物车</view>
+    <view class="add" bindtap="onAddCart">加入购物车</view>
+  </view>
+</view>

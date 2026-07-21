@@ -1,0 +1,171 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 140rpx;
+  background: #f5f5f5;
+}
+
+.list {
+  padding: 16rpx;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx 20rpx;
+  margin-bottom: 16rpx;
+  position: relative;
+}
+
+.check {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  border: 2rpx solid #ccc;
+  margin-right: 16rpx;
+  margin-top: 40rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  color: #fff;
+}
+
+.check.on {
+  background: #07c160;
+  border-color: #07c160;
+}
+
+.cover {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  background: #f0f0f0;
+  flex-shrink: 0;
+}
+
+.body {
+  flex: 1;
+  margin-left: 16rpx;
+  min-width: 0;
+  padding-right: 60rpx;
+}
+
+.name {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.4;
+}
+
+.spec {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+}
+
+.price {
+  color: #e64340;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+}
+
+.stepper .btn {
+  width: 48rpx;
+  height: 48rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  text-align: center;
+  line-height: 44rpx;
+  color: #666;
+  font-size: 28rpx;
+}
+
+.stepper .qty {
+  min-width: 56rpx;
+  text-align: center;
+  font-size: 26rpx;
+}
+
+.del {
+  position: absolute;
+  right: 20rpx;
+  top: 20rpx;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.empty {
+  padding-top: 200rpx;
+  text-align: center;
+  color: #999;
+}
+
+.empty .go {
+  display: inline-block;
+  margin-top: 32rpx;
+  padding: 16rpx 48rpx;
+  background: #07c160;
+  color: #fff;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}
+
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24rpx;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.04);
+  z-index: 20;
+}
+
+.footer .left {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.footer .left .check {
+  margin-top: 0;
+  margin-right: 12rpx;
+}
+
+.footer .right {
+  display: flex;
+  align-items: center;
+}
+
+.sum {
+  font-size: 26rpx;
+  margin-right: 20rpx;
+}
+
+.submit {
+  background: #07c160;
+  color: #fff;
+  padding: 16rpx 32rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}

@@ -1,0 +1,17 @@
+<!--pages/orders/orders.wxml-->
+<view class="page" wx:if="{{allowed}}">
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="value"
+      class="tab {{status === item.value ? 'active' : ''}}"
+      data-value="{{item.value}}"
+      bindtap="onTab"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="empty">
+    <text>暂无订货单</text>
+    <text class="sub">下单接口对接后将在此展示</text>
+  </view>
+</view>

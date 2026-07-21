@@ -1,0 +1,54 @@
+/** 全局样式 */
+page {
+  background: #f5f5f5;
+  color: #333;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+view,
+text,
+image,
+button,
+input,
+scroll-view {
+  box-sizing: border-box;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 主题色 */
+.color-primary {
+  color: #07c160;
+}
+
+.bg-primary {
+  background: #07c160;
+}
+
+.price {
+  color: #e64340;
+  font-weight: 600;
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ellipsis-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.empty {
+  padding: 120rpx 40rpx;
+  text-align: center;
+  color: #999;
+  font-size: 28rpx;
+}

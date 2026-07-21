@@ -11,6 +11,14 @@ $app = Application::configure(basePath: dirname(__DIR__))
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        then: function () {
+            // 小程序接口：走 app/ 层，不走管理台鉴权
+            Illuminate\Support\Facades\Route::middleware([
+                \Catch\Middleware\JsonResponseMiddleware::class,
+            ])
+                ->prefix('api/mp')
+                ->group(base_path('routes/mp.php'));
+        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
         //

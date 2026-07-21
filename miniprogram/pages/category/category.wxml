@@ -1,0 +1,47 @@
+<!--pages/category/category.wxml-->
+<view class="page" wx:if="{{allowed}}">
+  <view class="layout">
+    <scroll-view class="side" scroll-y>
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="side-item {{activeId === item.id ? 'active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onSelect"
+      >
+        <view class="bar" wx:if="{{activeId === item.id}}"></view>
+        <image
+          wx:if="{{item.image}}"
+          class="side-icon"
+          mode="aspectFill"
+          src="{{item.image}}"
+        />
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+
+    <scroll-view class="main" scroll-y>
+      <view class="main-title">{{activeName}}</view>
+      <view class="grid" wx:if="{{products.length}}">
+        <view
+          class="item"
+          wx:for="{{products}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="goDetail"
+        >
+          <image
+            class="thumb"
+            mode="aspectFill"
+            src="{{item.cover || '/assets/tab/category.png'}}"
+          />
+          <text class="name ellipsis">{{item.name}}</text>
+          <text class="stock">库存 {{item.stock_qty}}</text>
+          <text class="price">¥{{item.wholesale_price}}</text>
+        </view>
+      </view>
+      <view class="empty" wx:else>该分类暂无商品</view>
+    </scroll-view>
+  </view>
+</view>
+<view class="empty" wx:else>请登录后查看</view>

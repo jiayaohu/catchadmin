@@ -1,0 +1,84 @@
+<!--pages/index/index.wxml-->
+<view class="page">
+  <!-- 搜索 -->
+  <view class="search-bar">
+    <view class="search-input">
+      <text class="search-icon">⌕</text>
+      <input
+        placeholder="搜索商品"
+        confirm-type="search"
+        value="{{keyword}}"
+        bindinput="onKeywordInput"
+        bindconfirm="onSearch"
+      />
+    </view>
+  </view>
+
+  <!-- 上方分类 -->
+  <scroll-view class="cat-scroll" scroll-x enable-flex>
+    <view
+      class="cat-item {{activeCategoryId === 0 ? 'active' : ''}}"
+      data-id="0"
+      bindtap="onSelectCategory"
+    >
+      <view class="cat-avatar all">全</view>
+      <text class="cat-name">全部</text>
+    </view>
+    <view
+      wx:for="{{categories}}"
+      wx:key="id"
+      class="cat-item {{activeCategoryId === item.id ? 'active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onSelectCategory"
+    >
+      <image
+        wx:if="{{item.image}}"
+        class="cat-avatar"
+        mode="aspectFill"
+        src="{{item.image}}"
+      />
+      <view wx:else class="cat-avatar">{{item.name[0]}}</view>
+      <text class="cat-name">{{item.name}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 筛选 Tab -->
+  <view class="filter-bar">
+    <view
+      wx:for="{{filters}}"
+      wx:key="key"
+      class="filter-item {{sort === item.key ? 'active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onChangeSort"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <!-- 商品双列：点击进详情选 SKU，首页不可直接加购 -->
+  <view class="product-grid" wx:if="{{products.length}}">
+    <view
+      class="product-card"
+      wx:for="{{products}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goDetail"
+    >
+      <view class="cover-wrap">
+        <image
+          class="cover"
+          mode="aspectFill"
+          src="{{item.cover || '/assets/tab/home.png'}}"
+        />
+      </view>
+      <view class="info">
+        <text class="title ellipsis-2">{{item.name}}</text>
+        <view class="meta">库存 {{item.stock_qty}}</view>
+        <view class="row">
+          <text class="price">¥{{item.wholesale_price}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:else>暂无商品</view>
+</view>

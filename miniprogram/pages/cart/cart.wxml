@@ -1,0 +1,45 @@
+<!--pages/cart/cart.wxml-->
+<view class="page" wx:if="{{allowed}}">
+  <view wx:if="{{list.length}}" class="list">
+    <view class="item" wx:for="{{list}}" wx:key="_key">
+      <view
+        class="check {{item.selected ? 'on' : ''}}"
+        data-key="{{item._key}}"
+        bindtap="onToggle"
+      >{{item.selected ? '✓' : ''}}</view>
+      <image class="cover" mode="aspectFill" src="{{item.cover || '/assets/tab/cart.png'}}" />
+      <view class="body">
+        <text class="name ellipsis-2">{{item.name}}</text>
+        <text class="spec" wx:if="{{item.spec}}">规格：{{item.spec}}</text>
+        <text class="spec">库存 {{item.stock_qty != null ? item.stock_qty : '-'}}</text>
+        <view class="row">
+          <text class="price">¥{{item.price}}</text>
+          <view class="stepper">
+            <view class="btn" data-key="{{item._key}}" data-delta="-1" bindtap="onChangeQty">－</view>
+            <text class="qty">{{item.qty}}</text>
+            <view class="btn" data-key="{{item._key}}" data-delta="1" bindtap="onChangeQty">＋</view>
+          </view>
+        </view>
+      </view>
+      <view class="del" data-key="{{item._key}}" bindtap="onRemove">删除</view>
+    </view>
+  </view>
+  <view class="empty" wx:else>
+    <text>购物车还是空的</text>
+    <view class="go" bindtap="goHome">去选购</view>
+  </view>
+
+  <view class="footer safe-bottom" wx:if="{{list.length}}">
+    <view class="left" bindtap="onToggleAll">
+      <view class="check {{allSelected ? 'on' : ''}}">{{allSelected ? '✓' : ''}}</view>
+      <text>全选</text>
+    </view>
+    <view class="right">
+      <view class="sum">
+        合计：<text class="price">¥{{total}}</text>
+      </view>
+      <view class="submit" bindtap="onSubmit">去结算({{selectedCount}})</view>
+    </view>
+  </view>
+</view>
+<view class="empty" wx:else>请登录后查看购物车</view>
